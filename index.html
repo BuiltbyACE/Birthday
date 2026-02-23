@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a0a1a">
+    <title>Happy Birthday Tracey ✨</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <!-- Lottie -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="preloader-inner">
+            <div class="preloader-ring"></div>
+            <p class="preloader-text">Loading Experience…</p>
+            <div class="preloader-bar-track">
+                <div class="preloader-bar-fill" id="preloaderBar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Particle Canvas Overlay -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- ============ SCENE 1 – The Portal ============ -->
+    <section id="scene1" class="scene active">
+        <div class="scene-content portal-content">
+            <p class="typewriter-text" id="portalText"></p>
+            <div class="portal-ring" id="portalRing">
+                <div class="portal-ring-inner"></div>
+                <div class="portal-ring-glow"></div>
+            </div>
+            <button class="btn-enter" id="btnEnter">
+                <span class="btn-enter-text">Click here Mamma🥹🥹</span>
+                <span class="btn-enter-glow"></span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ============ SCENE 2 – Beat Drop Activation ============ -->
+    <section id="scene2" class="scene">
+        <div class="galaxy-bg" id="galaxyBg"></div>
+        <div class="scene-content beat-content">
+            <div class="lottie-dancers" id="dancerContainer">
+                <div class="dancer" id="dancer1"></div>
+                <div class="dancer" id="dancer2"></div>
+                <div class="dancer" id="dancer3"></div>
+            </div>
+            <h1 class="name-reveal" id="nameReveal">
+                <span class="star-left">✨</span>
+                <span class="name-text">TRACEY</span>
+                <span class="star-right">✨</span>
+            </h1>
+            <p class="subtitle-text" id="subtitleText">Happy Birthday,My Queen</p>
+        </div>
+        <button class="btn-next scene-nav" data-next="3">click to continue▼</button>
+    </section>
+
+    <!-- ============ SCENE 3 – Dancing Celebration ============ -->
+    <section id="scene3" class="scene">
+        <div class="scene-content dance-content">
+            <div class="dance-floor">
+                <div class="dancer-large" id="dancerLarge1"></div>
+                <div class="dancer-large" id="dancerLarge2"></div>
+            </div>
+            <div class="balloon-container" id="balloonContainer">
+                <div class="balloon" style="--delay:0s;--x:10%;--color:#ff4ecd;"></div>
+                <div class="balloon" style="--delay:0.5s;--x:25%;--color:#7b61ff;"></div>
+                <div class="balloon" style="--delay:1s;--x:45%;--color:#00d4ff;"></div>
+                <div class="balloon" style="--delay:1.5s;--x:65%;--color:#ff61a6;"></div>
+                <div class="balloon" style="--delay:2s;--x:80%;--color:#a855f7;"></div>
+                <div class="balloon" style="--delay:2.5s;--x:90%;--color:#06b6d4;"></div>
+            </div>
+            <div class="cake-bounce" id="cakeBounce"></div>
+        </div>
+        <button class="btn-next scene-nav" data-next="4">click to continue▼</button>
+    </section>
+
+    <!-- ============ SCENE 4 – Emotional Message ============ -->
+    <section id="scene4" class="scene">
+        <div class="scene-content message-content">
+            <div class="message-box" id="messageBox">
+                <p class="message-line" data-delay="0">Mamma🥹🥹</p>
+                <p class="message-line" data-delay="1500">My Blessing</p>
+                <p class="message-line" data-delay="3500">My beautiful queen</p>
+                <p class="message-line" data-delay="5500">Thank you </p>
+                <p class="message-line" data-delay="7000">for fighting </p>
+                <p class="message-line" data-delay="9500">Ukazaliwa leo🤭🤭</p>
+            </div>
+        </div>
+        <button class="btn-next scene-nav" data-next="5">click to continue▼</button>
+    </section>
+
+    <!-- ============ SCENE 5 – Memory Gallery ============ -->
+    <section id="scene5" class="scene">
+        <div class="scene-content gallery-content">
+            <h2 class="gallery-title">Memories</h2>
+            <div class="gallery-grid" id="galleryGrid">
+                <div class="polaroid" data-caption="A beautiful moment ✨">
+                    <div class="polaroid-inner">
+                        <div class="polaroid-front">
+                            <div class="polaroid-img" style="background-image: url('assets/images/IMG-20251018-WA0003.jpg'); background-size: cover; background-position: center;"></div>
+                            <p class="polaroid-label">Tap to flip</p>
+                        </div>
+                        <div class="polaroid-back">
+                            <p class="polaroid-caption">Kisogo😂</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="polaroid" data-caption="Laughs forever 😂">
+                    <div class="polaroid-inner">
+                        <div class="polaroid-front">
+                            <div class="polaroid-img" style="background-image: url('assets/images/IMG-20250628-WA0023.jpg'); background-size: cover; background-position: center;"></div>
+                            <p class="polaroid-label">Tap to flip</p>
+                        </div>
+                        <div class="polaroid-back">
+                            <p class="polaroid-caption">Seven Zero😂</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="polaroid" data-caption="The queen herself 👑">
+                    <div class="polaroid-inner">
+                        <div class="polaroid-front">
+                            <div class="polaroid-img" style="background-image: url('assets/images/IMG-20250801-WA0041.jpg'); background-size: cover; background-position: center;"></div>
+                            <p class="polaroid-label">Tap to flip</p>
+                        </div>
+                        <div class="polaroid-back">
+                            <p class="polaroid-caption">Mamma🥹🥹</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="polaroid" data-caption="Unforgettable 💜">
+                    <div class="polaroid-inner">
+                        <div class="polaroid-front">
+                            <div class="polaroid-img" style="background-image: url('assets/images/Screenshot_2025-05-04-17-05-18-10_6012fa4d4ddec268fc5c7112cbb265e7.jpg'); background-size: cover; background-position: center;"></div>
+                            <p class="polaroid-label">Tap to flip</p>
+                        </div>
+                        <div class="polaroid-back">
+                            <p class="polaroid-caption">from mum ....happy Birthday</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="polaroid" data-caption="Pure joy 🥳">
+                    <div class="polaroid-inner">
+                        <div class="polaroid-front">
+                            <div class="polaroid-img" style="background-image: url('assets/images/WhatsApp Image 2025-07-06 at 00.06.24_784aae6f.jpg'); background-size: cover; background-position: center;"></div>
+                            <p class="polaroid-label">Tap to flip</p>
+                        </div>
+                        <div class="polaroid-back">
+                            <p class="polaroid-caption">from zippy Happy birthday </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="polaroid" data-caption="Always glowing 🌟">
+                    <div class="polaroid-inner">
+                        <div class="polaroid-front">
+                            <div class="polaroid-img" style="background-image: url('assets/images/WhatsApp Image 2025-07-14 at 14.36.59_e94120bc.jpg'); background-size: cover; background-position: center;"></div>
+                            <p class="polaroid-label">Tap to flip</p>
+                        </div>
+                        <div class="polaroid-back">
+                            <p class="polaroid-caption">My sis 🌟</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="btn-next scene-nav" data-next="6">▼</button>
+    </section>
+
+    <!-- ============ SCENE 6 – Birthday Cake ============ -->
+    <section id="scene6" class="scene">
+        <div class="scene-content cake-content">
+            <div class="cake-wrapper" id="cakeWrapper">
+                <!-- SVG Cake -->
+                <svg class="cake-svg" viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Plate -->
+                    <ellipse cx="150" cy="300" rx="140" ry="18" fill="#e2e8f0" opacity="0.3"/>
+                    <!-- Bottom tier -->
+                    <rect x="40" y="220" width="220" height="80" rx="16" fill="url(#cakeGrad1)"/>
+                    <rect x="40" y="220" width="220" height="20" rx="10" fill="rgba(255,255,255,0.15)"/>
+                    <!-- Middle tier -->
+                    <rect x="70" y="150" width="160" height="75" rx="14" fill="url(#cakeGrad2)"/>
+                    <rect x="70" y="150" width="160" height="16" rx="8" fill="rgba(255,255,255,0.15)"/>
+                    <!-- Top tier -->
+                    <rect x="100" y="90" width="100" height="65" rx="12" fill="url(#cakeGrad3)"/>
+                    <rect x="100" y="90" width="100" height="14" rx="7" fill="rgba(255,255,255,0.15)"/>
+                    <!-- Candles -->
+                    <g class="candles" id="svgCandles">
+                        <g class="candle-group" transform="translate(120,50)">
+                            <rect x="0" y="20" width="6" height="30" rx="3" fill="#fbbf24"/>
+                            <circle class="candle-flame" cx="3" cy="18" r="6" fill="#ff9500" opacity="0"/>
+                            <circle class="candle-glow" cx="3" cy="16" r="12" fill="#fbbf24" opacity="0"/>
+                        </g>
+                        <g class="candle-group" transform="translate(147,40)">
+                            <rect x="0" y="20" width="6" height="36" rx="3" fill="#f472b6"/>
+                            <circle class="candle-flame" cx="3" cy="18" r="6" fill="#ff6b9d" opacity="0"/>
+                            <circle class="candle-glow" cx="3" cy="16" r="12" fill="#f472b6" opacity="0"/>
+                        </g>
+                        <g class="candle-group" transform="translate(174,50)">
+                            <rect x="0" y="20" width="6" height="30" rx="3" fill="#a78bfa"/>
+                            <circle class="candle-flame" cx="3" cy="18" r="6" fill="#c084fc" opacity="0"/>
+                            <circle class="candle-glow" cx="3" cy="16" r="12" fill="#a78bfa" opacity="0"/>
+                        </g>
+                    </g>
+                    <!-- Gradients -->
+                    <defs>
+                        <linearGradient id="cakeGrad1" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#a855f7"/>
+                            <stop offset="100%" stop-color="#7c3aed"/>
+                        </linearGradient>
+                        <linearGradient id="cakeGrad2" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#ec4899"/>
+                            <stop offset="100%" stop-color="#db2777"/>
+                        </linearGradient>
+                        <linearGradient id="cakeGrad3" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#f472b6"/>
+                            <stop offset="100%" stop-color="#ec4899"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <button class="btn-cake" id="btnLightCandles">Light the Candles 🕯️</button>
+            <button class="btn-cake btn-wish hidden" id="btnMakeWish">Make a Wish… 🌟Beautiful</button>
+            <h2 class="final-message hidden" id="finalMessage">Happy Birthday Mamma🥹🥹</h2>
+        </div>
+    </section>
+
+    <!-- Audio element -->
+    <audio id="bgMusic" preload="auto" crossorigin="anonymous">
+        <source src="assets/images/music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Scripts -->
+    <script src="audio.js"></script>
+    <script src="particles.js"></script>
+    <script src="scenes.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

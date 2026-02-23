@@ -1,0 +1,908 @@
+/* ============================================
+   TRACEY BIRTHDAY EXPERIENCE
+   Theme: Neon Cyber Romance + Galaxy Hybrid
+   ============================================ */
+
+:root {
+    --bg-dark: #0a0a1a;
+    --bg-deep: #05051a;
+    --neon-pink: #ff4ecd;
+    --neon-purple: #a855f7;
+    --neon-blue: #00d4ff;
+    --neon-magenta: #ff61a6;
+    --neon-violet: #7b61ff;
+    --gold: #fbbf24;
+    --text-primary: #f0f0ff;
+    --text-secondary: rgba(240, 240, 255, 0.7);
+    --glow-pink: 0 0 20px rgba(255, 78, 205, 0.6), 0 0 60px rgba(255, 78, 205, 0.3);
+    --glow-purple: 0 0 20px rgba(168, 85, 247, 0.6), 0 0 60px rgba(168, 85, 247, 0.3);
+    --glow-blue: 0 0 20px rgba(0, 212, 255, 0.6), 0 0 60px rgba(0, 212, 255, 0.3);
+    --font-tech: 'Orbitron', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-script: 'Dancing Script', cursive;
+    --bass-scale: 1;
+    --audio-hue: 0;
+}
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    touch-action: manipulation;
+}
+
+/* ============ PRELOADER ============ */
+#preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: var(--bg-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+#preloader.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.preloader-inner {
+    text-align: center;
+}
+
+.preloader-ring {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 20px;
+    border: 3px solid rgba(168, 85, 247, 0.2);
+    border-top-color: var(--neon-purple);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.preloader-text {
+    font-family: var(--font-tech);
+    font-size: clamp(0.7rem, 2vw, 0.9rem);
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.preloader-bar-track {
+    width: 200px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    margin: 16px auto 0;
+    overflow: hidden;
+}
+
+.preloader-bar-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink));
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+/* ============ PARTICLE CANVAS ============ */
+#particleCanvas {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    width: 100%;
+    height: 100%;
+}
+
+/* ============ SCENES ============ */
+.scene {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: none;
+    overflow: hidden;
+}
+
+.scene.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 10;
+}
+
+.scene-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+    text-align: center;
+}
+
+/* ============ SCENE 1 – THE PORTAL ============ */
+#scene1 {
+    background: var(--bg-deep);
+}
+
+.typewriter-text {
+    font-family: var(--font-tech);
+    font-size: clamp(0.8rem, 3vw, 1.1rem);
+    color: var(--neon-blue);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    min-height: 2em;
+    text-shadow: var(--glow-blue);
+    margin-bottom: 40px;
+}
+
+.portal-ring {
+    width: clamp(180px, 50vw, 280px);
+    height: clamp(180px, 50vw, 280px);
+    margin: 0 auto 40px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.portal-ring.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.portal-ring-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid rgba(168, 85, 247, 0.4);
+    animation: portalSpin 4s linear infinite;
+    position: relative;
+}
+
+.portal-ring-inner::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    border-top-color: var(--neon-pink);
+    border-right-color: var(--neon-purple);
+    animation: portalSpin 3s linear infinite reverse;
+}
+
+.portal-ring-inner::after {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    border: 1px solid transparent;
+    border-bottom-color: var(--neon-blue);
+    border-left-color: var(--neon-violet);
+    animation: portalSpin 5s linear infinite;
+}
+
+.portal-ring-glow {
+    position: absolute;
+    inset: 10%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
+    animation: portalPulse 2s ease-in-out infinite;
+}
+
+.btn-enter {
+    position: relative;
+    font-family: var(--font-tech);
+    font-size: clamp(0.75rem, 2.5vw, 1rem);
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    background: transparent;
+    border: 2px solid var(--neon-purple);
+    padding: 16px 36px;
+    border-radius: 50px;
+    cursor: pointer;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-enter.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.btn-enter:hover,
+.btn-enter:active {
+    border-color: var(--neon-pink);
+    box-shadow: var(--glow-pink);
+}
+
+.btn-enter-glow {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(255, 78, 205, 0.2));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 50px;
+}
+
+.btn-enter:hover .btn-enter-glow,
+.btn-enter:active .btn-enter-glow {
+    opacity: 1;
+}
+
+/* Glitch Effect */
+.glitch-active {
+    animation: glitch 0.4s ease;
+}
+
+/* ============ SCENE 2 – BEAT DROP ============ */
+#scene2 {
+    background: var(--bg-deep);
+}
+
+.galaxy-bg {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 20% 50%, rgba(123, 97, 255, 0.2) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(255, 78, 205, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+        var(--bg-deep);
+    animation: galaxyShift 8s ease-in-out infinite;
+    filter: hue-rotate(calc(var(--audio-hue) * 1deg));
+    transition: filter 0.1s linear;
+}
+
+.beat-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.lottie-dancers {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: flex-end;
+    margin-bottom: 10px;
+}
+
+.dancer {
+    width: clamp(80px, 20vw, 120px);
+    height: clamp(80px, 20vw, 120px);
+    transform: scale(var(--bass-scale));
+    transition: transform 0.08s ease-out;
+}
+
+.name-reveal {
+    font-family: var(--font-tech);
+    font-size: clamp(2.2rem, 10vw, 5rem);
+    font-weight: 900;
+    letter-spacing: 8px;
+    background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple), var(--neon-blue));
+    background-size: 200% 200%;
+    animation: gradientText 3s ease infinite;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    filter: drop-shadow(0 0 30px rgba(168, 85, 247, 0.5));
+    opacity: 0;
+    transform: scale(0.3) perspective(500px) rotateX(20deg);
+}
+
+.name-reveal.visible {
+    opacity: 1;
+    transform: scale(1) perspective(500px) rotateX(0deg);
+}
+
+.star-left, .star-right {
+    font-size: 0.5em;
+    -webkit-text-fill-color: initial;
+}
+
+.subtitle-text {
+    font-family: var(--font-script);
+    font-size: clamp(1.2rem, 4vw, 2rem);
+    color: var(--neon-magenta);
+    opacity: 0;
+    text-shadow: 0 0 20px rgba(255, 97, 166, 0.5);
+}
+
+.subtitle-text.visible {
+    opacity: 1;
+}
+
+/* ============ SCENE 3 – DANCING CELEBRATION ============ */
+#scene3 {
+    background:
+        radial-gradient(ellipse at center, rgba(168, 85, 247, 0.1) 0%, transparent 60%),
+        var(--bg-deep);
+}
+
+.dance-content {
+    max-width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.dance-floor {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.dancer-large {
+    width: clamp(120px, 30vw, 200px);
+    height: clamp(120px, 30vw, 200px);
+    transform: scale(var(--bass-scale));
+    transition: transform 0.08s ease-out;
+}
+
+.balloon-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.balloon {
+    position: absolute;
+    bottom: -60px;
+    left: var(--x);
+    width: 30px;
+    height: 38px;
+    background: var(--color);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    opacity: 0.8;
+    animation: floatUp 6s var(--delay) ease-in-out infinite;
+    filter: blur(0.5px);
+}
+
+.balloon::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    width: 1px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateX(-50%);
+}
+
+.cake-bounce {
+    width: 80px;
+    height: 80px;
+    margin-top: 20px;
+    animation: bounce 0.6s ease infinite;
+}
+
+/* ============ SCENE 4 – EMOTIONAL MESSAGE ============ */
+#scene4 {
+    background:
+        radial-gradient(ellipse at 50% 50%, rgba(123, 97, 255, 0.08) 0%, transparent 60%),
+        var(--bg-deep);
+}
+
+.message-content {
+    max-width: 500px;
+}
+
+.message-box {
+    text-align: center;
+}
+
+.message-line {
+    font-family: var(--font-script);
+    font-size: clamp(1.3rem, 4.5vw, 2rem);
+    line-height: 1.6;
+    color: var(--text-primary);
+    opacity: 0;
+    transform: translateY(15px);
+    margin-bottom: 12px;
+    text-shadow: 0 0 30px rgba(168, 85, 247, 0.3);
+}
+
+.message-line.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+/* ============ SCENE 5 – MEMORY GALLERY ============ */
+#scene5 {
+    background: var(--bg-deep);
+    overflow-y: auto;
+}
+
+.gallery-content {
+    max-width: 500px;
+    padding: 40px 20px;
+}
+
+.gallery-title {
+    font-family: var(--font-tech);
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 30px;
+    filter: drop-shadow(0 0 20px rgba(255, 78, 205, 0.4));
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    perspective: 1000px;
+}
+
+.polaroid {
+    aspect-ratio: 3/4;
+    cursor: pointer;
+    perspective: 800px;
+}
+
+.polaroid-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease;
+}
+
+.polaroid.flipped .polaroid-inner {
+    transform: rotateY(180deg);
+}
+
+.polaroid-front, .polaroid-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.polaroid-front {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.polaroid-img {
+    flex: 1;
+    border-radius: 12px 12px 0 0;
+    background-size: cover;
+    background-position: center;
+}
+
+.polaroid-label {
+    font-size: 0.7rem;
+    padding: 8px;
+    color: var(--text-secondary);
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.polaroid-back {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.3), rgba(255, 78, 205, 0.3));
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transform: rotateY(180deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.polaroid-caption {
+    font-family: var(--font-script);
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    color: var(--text-primary);
+    text-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+}
+
+/* ============ SCENE 6 – BIRTHDAY CAKE ============ */
+#scene6 {
+    background:
+        radial-gradient(ellipse at 50% 60%, rgba(168, 85, 247, 0.1) 0%, transparent 50%),
+        var(--bg-deep);
+}
+
+.cake-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.cake-wrapper {
+    position: relative;
+}
+
+.cake-svg {
+    width: clamp(200px, 50vw, 300px);
+    height: auto;
+    filter: drop-shadow(0 10px 40px rgba(168, 85, 247, 0.3));
+}
+
+.candle-flame {
+    animation: flicker 0.3s ease-in-out infinite alternate;
+}
+
+.candle-glow {
+    animation: flicker 0.3s ease-in-out infinite alternate;
+    filter: blur(4px);
+}
+
+.btn-cake {
+    font-family: var(--font-tech);
+    font-size: clamp(0.7rem, 2.5vw, 0.9rem);
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.3), rgba(255, 78, 205, 0.3));
+    border: 1px solid rgba(168, 85, 247, 0.5);
+    padding: 14px 32px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.btn-cake:hover,
+.btn-cake:active {
+    box-shadow: var(--glow-purple);
+    transform: scale(1.05);
+}
+
+.btn-cake.hidden {
+    display: none;
+}
+
+.final-message {
+    font-family: var(--font-script);
+    font-size: clamp(1.8rem, 6vw, 3rem);
+    background: linear-gradient(135deg, var(--gold), var(--neon-pink), var(--neon-purple));
+    background-size: 200% 200%;
+    animation: gradientText 3s ease infinite;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 30px rgba(251, 191, 36, 0.5));
+    opacity: 0;
+    transform: scale(0.8);
+}
+
+.final-message.visible {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 1.5s ease, transform 1.5s ease;
+}
+
+.final-message.hidden {
+    display: none;
+}
+
+/* ============ NAVIGATION BUTTONS ============ */
+.btn-next {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, 0.4);
+    background: none;
+    border: none;
+    cursor: pointer;
+    animation: bobDown 1.5s ease-in-out infinite;
+    transition: color 0.3s ease;
+}
+
+.btn-next:hover,
+.btn-next:active {
+    color: var(--neon-purple);
+}
+
+/* ============ KEYFRAMES ============ */
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes portalSpin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes portalPulse {
+    0%, 100% { opacity: 0.3; transform: scale(0.95); }
+    50% { opacity: 0.7; transform: scale(1.05); }
+}
+
+@keyframes glitch {
+    0% { transform: translate(0); filter: hue-rotate(0deg); }
+    10% { transform: translate(-5px, 3px); filter: hue-rotate(90deg); }
+    20% { transform: translate(3px, -5px); filter: hue-rotate(180deg); }
+    30% { transform: translate(-3px, -3px); filter: hue-rotate(270deg); }
+    40% { transform: translate(5px, 5px); filter: hue-rotate(360deg); }
+    50% { transform: translate(-2px, 2px); filter: hue-rotate(180deg); }
+    60% { transform: translate(2px, -2px); filter: hue-rotate(90deg); }
+    70% { transform: translate(0, 3px); filter: hue-rotate(0deg); }
+    80% { transform: translate(-3px, 0); filter: hue-rotate(270deg); }
+    100% { transform: translate(0); filter: hue-rotate(0deg); }
+}
+
+@keyframes galaxyShift {
+    0%, 100% { background-position: 0% 50%; transform: scale(1); }
+    25% { transform: scale(1.02); }
+    50% { background-position: 100% 50%; transform: scale(1); }
+    75% { transform: scale(1.01); }
+}
+
+@keyframes gradientText {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.8; }
+    100% { transform: translateY(-110vh) rotate(15deg); opacity: 0; }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes flicker {
+    0% { opacity: 0.7; transform: scale(0.95); }
+    100% { opacity: 1; transform: scale(1.1); }
+}
+
+@keyframes bobDown {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+}
+
+@keyframes sparkleFloat {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-40px) scale(0); opacity: 0; }
+}
+
+/* ============ AUDIO REACTIVE CLASSES ============ */
+.bass-pulse {
+    animation: bassPulse 0.15s ease-out;
+}
+
+@keyframes bassPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+}
+
+/* ============ UTILITY ============ */
+.hidden {
+    display: none !important;
+}
+
+/* Screen flash for transition */
+.screen-flash {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: white;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.screen-flash.active {
+    animation: flash 0.3s ease-out forwards;
+}
+
+@keyframes flash {
+    0% { opacity: 0.9; }
+    100% { opacity: 0; }
+}
+
+/* ============ SCROLLBAR (for gallery) ============ */
+#scene5::-webkit-scrollbar {
+    width: 4px;
+}
+
+#scene5::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#scene5::-webkit-scrollbar-thumb {
+    background: rgba(168, 85, 247, 0.3);
+    border-radius: 4px;
+}
+
+/* ============ MEDIA QUERIES ============ */
+@media (max-width: 480px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .lottie-dancers {
+        gap: 5px;
+    }
+
+    .btn-enter {
+        padding: 14px 28px;
+    }
+}
+
+@media (min-width: 768px) {
+    .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ============ CSS ANIMATED DANCERS ============ */
+.css-dancer {
+    position: relative;
+    width: 50px;
+    height: 90px;
+    animation: danceBounce 0.5s ease-in-out infinite alternate;
+}
+
+.dancer-head {
+    width: 24px;
+    height: 24px;
+    background: radial-gradient(circle at 40% 40%,
+        hsl(var(--dancer-hue), 80%, 70%),
+        hsl(var(--dancer-hue), 60%, 50%));
+    border-radius: 50%;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 12px hsla(var(--dancer-hue), 80%, 60%, 0.6);
+}
+
+.dancer-body {
+    width: 20px;
+    height: 30px;
+    background: linear-gradient(180deg,
+        hsl(var(--dancer-hue), 70%, 55%),
+        hsl(var(--dancer-hue), 60%, 40%));
+    border-radius: 10px 10px 6px 6px;
+    position: absolute;
+    top: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 10px hsla(var(--dancer-hue), 70%, 50%, 0.4);
+}
+
+.dancer-arm-l, .dancer-arm-r {
+    width: 6px;
+    height: 28px;
+    background: hsl(var(--dancer-hue), 65%, 50%);
+    border-radius: 4px;
+    position: absolute;
+    top: 24px;
+    transform-origin: top center;
+}
+
+.dancer-arm-l {
+    left: 4px;
+    animation: armSwingL 0.5s ease-in-out infinite alternate;
+}
+
+.dancer-arm-r {
+    right: 4px;
+    animation: armSwingR 0.5s ease-in-out infinite alternate;
+}
+
+.dancer-leg-l, .dancer-leg-r {
+    width: 7px;
+    height: 30px;
+    background: hsl(var(--dancer-hue), 55%, 40%);
+    border-radius: 4px;
+    position: absolute;
+    bottom: 0;
+    transform-origin: top center;
+}
+
+.dancer-leg-l {
+    left: 12px;
+    animation: legSwingL 0.5s ease-in-out infinite alternate;
+}
+
+.dancer-leg-r {
+    right: 12px;
+    animation: legSwingR 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes danceBounce {
+    0% { transform: translateY(0) rotate(-3deg); }
+    100% { transform: translateY(-8px) rotate(3deg); }
+}
+
+@keyframes armSwingL {
+    0% { transform: rotate(-40deg); }
+    100% { transform: rotate(30deg); }
+}
+
+@keyframes armSwingR {
+    0% { transform: rotate(40deg); }
+    100% { transform: rotate(-30deg); }
+}
+
+@keyframes legSwingL {
+    0% { transform: rotate(15deg); }
+    100% { transform: rotate(-10deg); }
+}
+
+@keyframes legSwingR {
+    0% { transform: rotate(-15deg); }
+    100% { transform: rotate(10deg); }
+}
+
+/* Dancer scale reacts to audio */
+.dancer, .dancer-large {
+    transform: scale(var(--bass-scale));
+    transition: transform 0.08s ease-out;
+}
+
+/* ============ AMBIENT STAR FIELD (Scene 4 bg) ============ */
+#scene4::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1px 1px at 30% 70%, rgba(168,85,247,0.4), transparent),
+        radial-gradient(1.5px 1.5px at 50% 40%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1px 1px at 70% 15%, rgba(0,212,255,0.4), transparent),
+        radial-gradient(1px 1px at 85% 60%, rgba(255,78,205,0.3), transparent),
+        radial-gradient(1.5px 1.5px at 20% 90%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(1px 1px at 60% 85%, rgba(168,85,247,0.3), transparent),
+        radial-gradient(1px 1px at 90% 35%, rgba(255,255,255,0.5), transparent);
+    animation: starTwinkle 4s ease-in-out infinite alternate;
+    z-index: 0;
+}
+
+@keyframes starTwinkle {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.7; }
+}
